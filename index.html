@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Island Adventure | เกมภาษาอังกฤษระดับประถมศึกษา ป.1–ป.6</title>
+  <meta
+    name="description"
+    content="เกมการเรียนรู้ภาษาอังกฤษสำหรับนักเรียนชั้นประถมศึกษา แบ่ง 3 ระดับชั้น (ป.1–2, ป.3–4, ป.5–6) ฝึกคำศัพท์ สะกดคำ ไวยากรณ์ บทสนทนา พร้อมเสียงอ่านออกเสียง"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-tier="p12">
+  <canvas id="confetti-canvas" class="confetti-canvas hidden" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header & Navigation -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">🏝️</div>
+        <div class="brand-text">
+          <h1>English Island Adventure</h1>
+          <p class="brand-subtitle">เกาะหรรษาภาษาอังกฤษ · ระดับประถมศึกษา ป.1–ป.6</p>
+        </div>
+      </div>
+
+      <nav class="topbar-controls" aria-label="เมนูหลัก">
+        <button id="btn-open-profile" type="button" class="profile-chip" title="แก้ไขโปรไฟล์นักสำรวจ">
+          <span id="header-avatar" class="profile-avatar" aria-hidden="true">🦉</span>
+          <span class="profile-meta">
+            <span id="header-player-name" class="profile-name">นักสำรวจน้อย</span>
+            <span id="header-player-level" class="profile-level">Lv.1 · Rookie Explorer</span>
+            <span class="xp-mini-track" aria-hidden="true">
+              <span id="header-xp-fill" class="xp-mini-fill" style="width: 0%"></span>
+            </span>
+          </span>
+        </button>
+
+        <div id="total-stars-pill" class="star-pill" title="จำนวนดาวที่สะสมได้ทั้งหมด">
+          <span aria-hidden="true">⭐</span>
+          <span id="header-stars-text">0 / 27</span>
+        </div>
+
+        <button id="btn-open-wordbank" type="button" class="btn-tactile">
+          <span aria-hidden="true">📚</span>
+          <span>คลังคำศัพท์</span>
+        </button>
+
+        <button id="btn-open-badges" type="button" class="btn-tactile">
+          <span aria-hidden="true">🏆</span>
+          <span>เหรียญรางวัล</span>
+        </button>
+
+        <button
+          id="btn-toggle-sound"
+          type="button"
+          class="btn-tactile btn-icon-only"
+          aria-pressed="true"
+          title="เปิด/ปิดเสียง"
+        >
+          🔊
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- VIEW 1: Home / Island Map -->
+      <section id="home-view" aria-label="แผนที่เกาะการเรียนรู้">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <h2>ผจญภัยฝึกภาษาอังกฤษ ตามช่วงชั้น ป.1–ป.6</h2>
+            <p>
+              เลือกช่วงระดับชั้นของคุณเพื่อลุยภารกิจฝึกฟัง พูด อ่าน สะกดคำ และเรียงประโยค
+              พร้อมเสียงอ่านภาษาอังกฤษ 2 ระดับความเร็ว และสะสมดาวปลดล็อกเหรียญรางวัล!
+            </p>
+            <div class="hero-stats-row">
+              <span class="hero-stat-tag">🎯 3 ช่วงระดับชั้น</span>
+              <span class="hero-stat-tag">🎮 9 ด่าน (6 รูปแบบมินิเกม)</span>
+              <span class="hero-stat-tag">🔊 เสียงอ่านปกติ &amp; 🐢 เสียงช้า</span>
+            </div>
+          </div>
+          <div class="hero-art-frame">
+            <img
+              src="assets/hero-island.png"
+              alt="ภาพประกอบเกาะหรรษาภาษาอังกฤษที่มีนกฮูกนักสำรวจ ท่าเรือ และปราสาทลอยฟ้า"
+            />
+          </div>
+        </div>
+
+        <!-- Grade-Level Tier Tabs -->
+        <div class="tier-selector" role="tablist" aria-label="เลือกระดับชั้น">
+          <button
+            id="tier-tab-p12"
+            type="button"
+            role="tab"
+            class="tier-tab is-active"
+            data-tier-id="p12"
+            aria-selected="true"
+          >
+            <span class="tier-tab-left">
+              <span class="tier-badge-emoji" aria-hidden="true">🌻</span>
+              <span>
+                <span class="tier-title">ป.1–ป.2 · เริ่มต้น</span>
+                <span class="tier-sub">Sunny Meadow (Pre-A1)</span>
+              </span>
+            </span>
+            <span id="tier-stars-p12" class="tier-stars-count">⭐ 0/9</span>
+          </button>
+
+          <button
+            id="tier-tab-p34"
+            type="button"
+            role="tab"
+            class="tier-tab"
+            data-tier-id="p34"
+            aria-selected="false"
+          >
+            <span class="tier-tab-left">
+              <span class="tier-badge-emoji" aria-hidden="true">⛵</span>
+              <span>
+                <span class="tier-title">ป.3–ป.4 · พื้นฐาน</span>
+                <span class="tier-sub">Ocean Harbor (A1.1)</span>
+              </span>
+            </span>
+            <span id="tier-stars-p34" class="tier-stars-count">⭐ 0/9</span>
+          </button>
+
+          <button
+            id="tier-tab-p56"
+            type="button"
+            role="tab"
+            class="tier-tab"
+            data-tier-id="p56"
+            aria-selected="false"
+          >
+            <span class="tier-tab-left">
+              <span class="tier-badge-emoji" aria-hidden="true">🏰</span>
+              <span>
+                <span class="tier-title">ป.5–ป.6 · ต่อยอด</span>
+                <span class="tier-sub">Sky Castle (A1.2–A2.1)</span>
+              </span>
+            </span>
+            <span id="tier-stars-p56" class="tier-stars-count">⭐ 0/9</span>
+          </button>
+        </div>
+
+        <!-- Active Tier Overview Strip -->
+        <div id="tier-overview-box" class="tier-overview">
+          <div class="tier-overview-info">
+            <h3 id="tier-overview-title">🌻 ชั้น ป.1–ป.2 · ทุ่งหญ้าเริ่มต้น <span class="tier-cefr-pill">Pre-A1</span></h3>
+            <p id="tier-overview-summary">ปูพื้นฐานตัวอักษร เสียงต้นคำ (Phonics) คำศัพท์ภาพสัตว์ ผลไม้ สี และของใช้ใกล้ตัว</p>
+          </div>
+          <button id="btn-tier-wordbank" type="button" class="btn-tactile">
+            <span aria-hidden="true">📖</span>
+            <span>ทบทวนคำศัพท์ช่วงชั้นนี้</span>
+          </button>
+        </div>
+
+        <!-- 3 Quests Grid for Selected Tier -->
+        <div id="quest-grid" class="quest-grid"></div>
+      </section>
+
+      <!-- VIEW 2: Active Mini-Game Stage -->
+      <section id="game-view" class="hidden" aria-label="สนามเล่นมินิเกม">
+        <div id="game-stage" class="game-stage-card"></div>
+      </section>
+
+      <!-- VIEW 3: Quest Completion Result -->
+      <section id="result-view" class="hidden" aria-label="สรุปผลคะแนน">
+        <div id="result-card" class="result-card"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: Word Bank (คลังคำศัพท์) -->
+  <div id="wordbank-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wordbank-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="wordbank-title">📚 คลังคำศัพท์ทบทวน (Word Bank)</h3>
+        <button id="btn-close-wordbank" type="button" class="btn-tactile btn-icon-only" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="wordbank-tabs" class="wordbank-tabs"></div>
+        <div id="wordbank-grid" class="wordbank-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Badges Collection (เหรียญรางวัล) -->
+  <div id="badges-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="badges-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="badges-title">🏆 เหรียญรางวัลนักสำรวจ (Explorer Badges)</h3>
+        <button id="btn-close-badges" type="button" class="btn-tactile btn-icon-only" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="badges-grid" class="badges-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Explorer Profile Customization -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="profile-title">🧭 โปรไฟล์นักสำรวจ (Explorer Profile)</h3>
+        <button id="btn-close-profile" type="button" class="btn-tactile btn-icon-only" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div class="modal-body">
+        <label for="profile-name-input" style="font-weight: 800; display: block; margin-bottom: 6px;">
+          ชื่อเล่นนักสำรวจ:
+        </label>
+        <input id="profile-name-input" type="text" maxlength="24" class="text-input-field" placeholder="เช่น น้องต้นกล้า" />
+
+        <p style="font-weight: 800; margin: 16px 0 6px;">เลือกตัวละครคู่ใจ (Avatar):</p>
+        <div id="avatar-picker-grid" class="avatar-picker-grid"></div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px;">
+          <button id="btn-save-profile" type="button" class="btn-tactile btn-primary">💾 บันทึกโปรไฟล์</button>
+        </div>
+
+        <div class="profile-danger-zone">
+          <span style="font-size: 0.85rem; color: var(--ink-muted); font-weight: 700;">
+            ต้องการเริ่มเก็บดาวและ XP ใหม่ทั้งหมด?
+          </span>
+          <button id="btn-reset-progress" type="button" class="btn-tactile">🗑️ รีเซ็ตความคืบหน้า</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
