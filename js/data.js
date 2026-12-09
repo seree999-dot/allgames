@@ -52,21 +52,28 @@
         emoji: '🌻',
         title: 'เจ้าแห่งทุ่งหญ้า (ป.1–2)',
         en: 'Meadow Master',
-        desc: 'ผ่านครบทั้ง 3 ด่านในระดับชั้น ป.1–ป.2'
+        desc: 'ผ่านครบทุกด่านในระดับชั้น ป.1–ป.2'
       },
       {
         id: 'harbor_master',
         emoji: '⛵',
         title: 'กัปตันท่าเรือ (ป.3–4)',
         en: 'Harbor Captain',
-        desc: 'ผ่านครบทั้ง 3 ด่านในระดับชั้น ป.3–ป.4'
+        desc: 'ผ่านครบทุกด่านในระดับชั้น ป.3–ป.4'
       },
       {
         id: 'castle_master',
         emoji: '🏰',
         title: 'ผู้พิชิตปราสาท (ป.5–6)',
         en: 'Castle Conqueror',
-        desc: 'ผ่านครบทั้ง 3 ด่านในระดับชั้น ป.5–ป.6'
+        desc: 'ผ่านครบทุกด่านในระดับชั้น ป.5–ป.6'
+      },
+      {
+        id: 'typing_wizard',
+        emoji: '⌨️',
+        title: 'จอมเวทพิมพ์สะกดคำ',
+        en: 'Spelling Wizard',
+        desc: 'ผ่านด่านพิมพ์สะกดคำ (Typing Challenge) สำเร็จ'
       },
       {
         id: 'scholar_15_stars',
@@ -76,11 +83,18 @@
         desc: 'สะสมดาวรวมทุกด่านครบ 15 ดาวขึ้นไป'
       },
       {
+        id: 'super_star_30',
+        emoji: '🌠',
+        title: 'ซูเปอร์สตาร์ (30 ดาว)',
+        en: 'Superstar Explorer',
+        desc: 'สะสมดาวรวมทุกด่านครบ 30 ดาวขึ้นไป'
+      },
+      {
         id: 'polyglot_island',
         emoji: '👑',
         title: 'ราชันย์เกาะภาษาอังกฤษ',
         en: 'Island Champion',
-        desc: 'ผ่านครบทุกด่านทั้ง 9 ด่านทั่วทั้งเกาะ'
+        desc: 'ผ่านครบทุกด่านทั่วทั้งเกาะ (ป.1–ป.6)'
       }
     ],
 
@@ -96,11 +110,12 @@
         emoji: '🌻',
         cefr: 'Pre-A1',
         defaultTtsRate: 0.86,
-        summary: 'ปูพื้นฐานตัวอักษร เสียงต้นคำ (Phonics) คำศัพท์ภาพสัตว์ ผลไม้ สี และของใช้ใกล้ตัว',
+        summary: 'แยกฝึก ป.1 และ ป.2 · เสียงต้นคำ (Phonics) คำศัพท์ภาพ สี ตัวเลข และการพิมพ์สะกดคำเบื้องต้น',
         quests: [
           {
             id: 'p12_q1',
             number: 1,
+            subGrade: 'ป.1',
             type: 'listen_pick',
             icon: '🎧',
             typeLabel: 'ฟังเสียงทายคำศัพท์',
@@ -217,6 +232,7 @@
           {
             id: 'p12_q2',
             number: 2,
+            subGrade: 'ป.1',
             type: 'first_letter',
             icon: '🔤',
             typeLabel: 'เสียงต้นคำหรรษา',
@@ -309,6 +325,7 @@
           {
             id: 'p12_q3',
             number: 3,
+            subGrade: 'ป.2',
             type: 'memory_match',
             icon: '🃏',
             typeLabel: 'จับคู่ภาพกับคำศัพท์',
@@ -322,6 +339,277 @@
               { id: 'milk', word: 'Milk', emoji: '🥛', thai: 'นม' },
               { id: 'tree', word: 'Tree', emoji: '🌳', thai: 'ต้นไม้' },
               { id: 'book', word: 'Book', emoji: '📘', thai: 'หนังสือ' }
+            ]
+          },
+          {
+            id: 'p12_q4',
+            number: 4,
+            subGrade: 'ป.1',
+            type: 'typing_spell',
+            icon: '⌨️',
+            typeLabel: 'พิมพ์สะกดคำ 3 ตัวอักษร',
+            title: 'ด่านที่ 4: พิมพ์สะกดคำแสนง่าย (ป.1)',
+            enTitle: 'CVC Typing Challenge',
+            desc: 'ฟังเสียงและดูภาพ แล้วพิมพ์คำศัพท์ภาษาอังกฤษ 3 ตัวอักษรให้ถูกต้อง',
+            questions: [
+              {
+                word: 'CAT',
+                emoji: '🐱',
+                thai: 'แมว',
+                hint: 'C - A - T (แคท)',
+                speakText: 'Cat',
+                explain: 'C-A-T (แคท) แปลว่า แมว'
+              },
+              {
+                word: 'DOG',
+                emoji: '🐶',
+                thai: 'สุนัข',
+                hint: 'D - O - G (ด็อก)',
+                speakText: 'Dog',
+                explain: 'D-O-G (ด็อก) แปลว่า สุนัข'
+              },
+              {
+                word: 'SUN',
+                emoji: '☀️',
+                thai: 'ดวงอาทิตย์',
+                hint: 'S - U - N (ซัน)',
+                speakText: 'Sun',
+                explain: 'S-U-N (ซัน) แปลว่า ดวงอาทิตย์'
+              },
+              {
+                word: 'PEN',
+                emoji: '🖊️',
+                thai: 'ปากกา',
+                hint: 'P - E - N (เพ็น)',
+                speakText: 'Pen',
+                explain: 'P-E-N (เพ็น) แปลว่า ปากกา'
+              },
+              {
+                word: 'BUS',
+                emoji: '🚌',
+                thai: 'รถประจำทาง',
+                hint: 'B - U - S (บัส)',
+                speakText: 'Bus',
+                explain: 'B-U-S (บัส) แปลว่า รถบัส / รถประจำทาง'
+              },
+              {
+                word: 'CUP',
+                emoji: '🥤',
+                thai: 'ถ้วย / แก้วน้ำ',
+                hint: 'C - U - P (คัพ)',
+                speakText: 'Cup',
+                explain: 'C-U-P (คัพ) แปลว่า ถ้วย'
+              },
+              {
+                word: 'HAT',
+                emoji: '👒',
+                thai: 'หมวก',
+                hint: 'H - A - T (แฮท)',
+                speakText: 'Hat',
+                explain: 'H-A-T (แฮท) แปลว่า หมวกมีปีก'
+              },
+              {
+                word: 'PIG',
+                emoji: '🐷',
+                thai: 'หมู',
+                hint: 'P - I - G (พิก)',
+                speakText: 'Pig',
+                explain: 'P-I-G (พิก) แปลว่า หมู'
+              }
+            ]
+          },
+          {
+            id: 'p12_q5',
+            number: 5,
+            subGrade: 'ป.2',
+            type: 'listen_pick',
+            icon: '🎨',
+            typeLabel: 'ฟังเสียงทายสี ตัวเลข & ร่างกาย',
+            title: 'ด่านที่ 5: สีสัน ตัวเลข และร่างกาย (ป.2)',
+            enTitle: 'Colors, Numbers & Body',
+            desc: 'ฟังเสียงคำศัพท์หมวดสี ตัวเลข และอวัยวะร่างกาย แล้วเลือกภาพที่ตรงกัน',
+            questions: [
+              {
+                promptTh: 'ฟังเสียงแล้วเลือกคำที่ตรงกัน',
+                speakText: 'Yellow',
+                answer: 'Yellow',
+                thai: 'สีเหลือง',
+                explain: 'Yellow (เยล-โลว) แปลว่า สีเหลือง',
+                options: [
+                  { value: 'Yellow', label: 'Yellow', emoji: '🟨', sub: 'สีเหลือง' },
+                  { value: 'Green', label: 'Green', emoji: '🟩', sub: 'สีเขียว' },
+                  { value: 'Red', label: 'Red', emoji: '🟥', sub: 'สีแดง' },
+                  { value: 'Blue', label: 'Blue', emoji: '🟦', sub: 'สีน้ำเงิน' }
+                ]
+              },
+              {
+                promptTh: 'ฟังเสียงแล้วเลือกคำที่ตรงกัน',
+                speakText: 'Green',
+                answer: 'Green',
+                thai: 'สีเขียว',
+                explain: 'Green (กรีน) แปลว่า สีเขียวเหมือนใบไม้',
+                options: [
+                  { value: 'Yellow', label: 'Yellow', emoji: '🟨', sub: 'สีเหลือง' },
+                  { value: 'Blue', label: 'Blue', emoji: '🟦', sub: 'สีน้ำเงิน' },
+                  { value: 'Green', label: 'Green', emoji: '🟩', sub: 'สีเขียว' },
+                  { value: 'Purple', label: 'Purple', emoji: '🟪', sub: 'สีม่วง' }
+                ]
+              },
+              {
+                promptTh: 'ฟังเสียงแล้วเลือกคำที่ตรงกัน',
+                speakText: 'Seven',
+                answer: 'Seven',
+                thai: 'เลขเจ็ด (7)',
+                explain: 'Seven (เซฟ-เวิน) แปลว่า 7',
+                options: [
+                  { value: 'Five', label: 'Five', emoji: '5️⃣', sub: 'เลขห้า (5)' },
+                  { value: 'Seven', label: 'Seven', emoji: '7️⃣', sub: 'เลขเจ็ด (7)' },
+                  { value: 'Nine', label: 'Nine', emoji: '9️⃣', sub: 'เลขเก้า (9)' },
+                  { value: 'Ten', label: 'Ten', emoji: '🔟', sub: 'เลขสิบ (10)' }
+                ]
+              },
+              {
+                promptTh: 'ฟังเสียงแล้วเลือกคำที่ตรงกัน',
+                speakText: 'Ten',
+                answer: 'Ten',
+                thai: 'เลขสิบ (10)',
+                explain: 'Ten (เท็น) แปลว่า 10',
+                options: [
+                  { value: 'Ten', label: 'Ten', emoji: '🔟', sub: 'เลขสิบ (10)' },
+                  { value: 'Six', label: 'Six', emoji: '6️⃣', sub: 'เลขหก (6)' },
+                  { value: 'Eight', label: 'Eight', emoji: '8️⃣', sub: 'เลขแปด (8)' },
+                  { value: 'Four', label: 'Four', emoji: '4️⃣', sub: 'เลขสี่ (4)' }
+                ]
+              },
+              {
+                promptTh: 'ฟังเสียงแล้วเลือกคำที่ตรงกัน',
+                speakText: 'Hand',
+                answer: 'Hand',
+                thai: 'มือ',
+                explain: 'Hand (แฮนด์) แปลว่า มือ',
+                options: [
+                  { value: 'Eyes', label: 'Eyes', emoji: '👀', sub: 'ดวงตา' },
+                  { value: 'Hand', label: 'Hand', emoji: '✋', sub: 'มือ' },
+                  { value: 'Ear', label: 'Ear', emoji: '👂', sub: 'หู' },
+                  { value: 'Nose', label: 'Nose', emoji: '👃', sub: 'จมูก' }
+                ]
+              },
+              {
+                promptTh: 'ฟังเสียงแล้วเลือกคำที่ตรงกัน',
+                speakText: 'Eyes',
+                answer: 'Eyes',
+                thai: 'ดวงตา',
+                explain: 'Eyes (อายซฺ) แปลว่า ดวงตาทั้งสองข้าง',
+                options: [
+                  { value: 'Mouth', label: 'Mouth', emoji: '👄', sub: 'ปาก' },
+                  { value: 'Hand', label: 'Hand', emoji: '✋', sub: 'มือ' },
+                  { value: 'Eyes', label: 'Eyes', emoji: '👀', sub: 'ดวงตา' },
+                  { value: 'Foot', label: 'Foot', emoji: '🦶', sub: 'เท้า' }
+                ]
+              },
+              {
+                promptTh: 'ฟังเสียงแล้วเลือกคำที่ตรงกัน',
+                speakText: 'Flower',
+                answer: 'Flower',
+                thai: 'ดอกไม้',
+                explain: 'Flower (ฟลาว-เออะ) แปลว่า ดอกไม้',
+                options: [
+                  { value: 'Tree', label: 'Tree', emoji: '🌳', sub: 'ต้นไม้' },
+                  { value: 'Flower', label: 'Flower', emoji: '🌸', sub: 'ดอกไม้' },
+                  { value: 'Leaf', label: 'Leaf', emoji: '🍃', sub: 'ใบไม้' },
+                  { value: 'Cloud', label: 'Cloud', emoji: '☁️', sub: 'ก้อนเมฆ' }
+                ]
+              },
+              {
+                promptTh: 'ฟังเสียงแล้วเลือกคำที่ตรงกัน',
+                speakText: 'Shoes',
+                answer: 'Shoes',
+                thai: 'รองเท้า',
+                explain: 'Shoes (ชูซฺ) แปลว่า รองเท้า (มี 1 คู่ จึงเติม s)',
+                options: [
+                  { value: 'Hat', label: 'Hat', emoji: '👒', sub: 'หมวก' },
+                  { value: 'Bag', label: 'Bag', emoji: '🎒', sub: 'กระเป๋า' },
+                  { value: 'Shoes', label: 'Shoes', emoji: '👟', sub: 'รองเท้า' },
+                  { value: 'Shirt', label: 'Shirt', emoji: '👕', sub: 'เสื้อเชิ้ต' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p12_q6',
+            number: 6,
+            subGrade: 'ป.2',
+            type: 'typing_spell',
+            icon: '⌨️',
+            typeLabel: 'พิมพ์สะกดคำ 4 ตัวอักษร',
+            title: 'ด่านที่ 6: พิมพ์คำศัพท์ใกล้ตัว (ป.2)',
+            enTitle: 'Everyday Typing (P.2)',
+            desc: 'ฟังเสียงคำศัพท์พื้นฐาน 4 ตัวอักษร แล้วพิมพ์สะกดคำให้ถูกต้อง',
+            questions: [
+              {
+                word: 'BOOK',
+                emoji: '📘',
+                thai: 'หนังสือ',
+                hint: 'B - _ - _ - K',
+                speakText: 'Book',
+                explain: 'B-O-O-K (บุ๊ก) แปลว่า หนังสือ'
+              },
+              {
+                word: 'FISH',
+                emoji: '🐟',
+                thai: 'ปลา',
+                hint: 'F - _ - S - H',
+                speakText: 'Fish',
+                explain: 'F-I-S-H (ฟิช) แปลว่า ปลา'
+              },
+              {
+                word: 'MILK',
+                emoji: '🥛',
+                thai: 'นม',
+                hint: 'M - _ - L - K',
+                speakText: 'Milk',
+                explain: 'M-I-L-K (มิลค์) แปลว่า นม'
+              },
+              {
+                word: 'STAR',
+                emoji: '⭐',
+                thai: 'ดวงดาว',
+                hint: 'S - T - _ - R',
+                speakText: 'Star',
+                explain: 'S-T-A-R (สตาร์) แปลว่า ดวงดาว'
+              },
+              {
+                word: 'TREE',
+                emoji: '🌳',
+                thai: 'ต้นไม้',
+                hint: 'T - R - _ - _',
+                speakText: 'Tree',
+                explain: 'T-R-E-E (ทรี) แปลว่า ต้นไม้'
+              },
+              {
+                word: 'DUCK',
+                emoji: '🦆',
+                thai: 'เป็ด',
+                hint: 'D - _ - C - K',
+                speakText: 'Duck',
+                explain: 'D-U-C-K (ดั๊ก) แปลว่า เป็ด'
+              },
+              {
+                word: 'CAKE',
+                emoji: '🍰',
+                thai: 'ขนมเค้ก',
+                hint: 'C - A - _ - E',
+                speakText: 'Cake',
+                explain: 'C-A-K-E (เค้ก) แปลว่า ขนมเค้ก'
+              },
+              {
+                word: 'BALL',
+                emoji: '⚽',
+                thai: 'ลูกบอล',
+                hint: 'B - A - _ - _',
+                speakText: 'Ball',
+                explain: 'B-A-L-L (บอล) แปลว่า ลูกบอล'
+              }
             ]
           }
         ],
@@ -339,7 +627,11 @@
           { en: 'Milk', phonetic: '/mɪlk/', th: 'นม', emoji: '🥛', example: 'Drink milk every morning.' },
           { en: 'Tree', phonetic: '/triː/', th: 'ต้นไม้', emoji: '🌳', example: 'There is a tall green tree.' },
           { en: 'Star', phonetic: '/stɑːr/', th: 'ดวงดาว', emoji: '⭐', example: 'Look at the bright star!' },
-          { en: 'Duck', phonetic: '/dʌk/', th: 'เป็ด', emoji: '🦆', example: 'The duck says quack.' }
+          { en: 'Duck', phonetic: '/dʌk/', th: 'เป็ด', emoji: '🦆', example: 'The duck says quack.' },
+          { en: 'Yellow', phonetic: '/ˈjel.əʊ/', th: 'สีเหลือง', emoji: '🟨', example: 'The lemon is yellow.' },
+          { en: 'Flower', phonetic: '/ˈflaʊ.ər/', th: 'ดอกไม้', emoji: '🌸', example: 'She picks a pink flower.' },
+          { en: 'Cake', phonetic: '/keɪk/', th: 'ขนมเค้ก', emoji: '🍰', example: 'Happy birthday cake is yummy!' },
+          { en: 'Shoes', phonetic: '/ʃuːz/', th: 'รองเท้า', emoji: '👟', example: 'Put on your white shoes.' }
         ]
       },
 
@@ -354,11 +646,12 @@
         emoji: '⛵',
         cefr: 'A1.1',
         defaultTtsRate: 0.94,
-        summary: 'ฝึกสะกดคำศัพท์รอบตัว จัดหมวดหมู่คำ อาชีพ สภาพอากาศ คำตรงข้าม และคำศัพท์ในประโยค',
+        summary: 'แยกฝึก ป.3 และ ป.4 · สะกดคำ จัดหมวดหมู่ วันเดือนเทศกาล และพิมพ์คำศัพท์รอบตัว',
         quests: [
           {
             id: 'p34_q1',
             number: 1,
+            subGrade: 'ป.3',
             type: 'word_scramble',
             icon: '🧩',
             typeLabel: 'เรียงตัวอักษรสะกดคำ',
@@ -427,6 +720,7 @@
           {
             id: 'p34_q2',
             number: 2,
+            subGrade: 'ป.3',
             type: 'quiz_choice',
             icon: '🗂️',
             typeLabel: 'จัดหมวดคำ & คำตรงข้าม',
@@ -559,6 +853,7 @@
           {
             id: 'p34_q3',
             number: 3,
+            subGrade: 'ป.4',
             type: 'quiz_choice',
             icon: '💬',
             typeLabel: 'คำศัพท์ในชีวิตประจำวัน',
@@ -687,6 +982,293 @@
                 ]
               }
             ]
+          },
+          {
+            id: 'p34_q4',
+            number: 4,
+            subGrade: 'ป.3',
+            type: 'typing_spell',
+            icon: '⌨️',
+            typeLabel: 'พิมพ์สะกดคำอาหาร & สัตว์โลก',
+            title: 'ด่านที่ 4: พิมพ์สะกดคำอาหารและสัตว์ (ป.3)',
+            enTitle: 'Food & Animals Typing',
+            desc: 'ฟังเสียงและดูความหมาย แล้วพิมพ์สะกดคำศัพท์หมวดอาหารและสัตว์โลกให้ถูกต้อง',
+            questions: [
+              {
+                word: 'RABBIT',
+                emoji: '🐰',
+                thai: 'กระต่าย',
+                hint: 'สัตว์หูยาวชอบกินแคร์รอต (6 ตัวอักษร)',
+                speakText: 'Rabbit',
+                explain: 'R-A-B-B-I-T (แรบ-บิท) แปลว่า กระต่าย'
+              },
+              {
+                word: 'MONKEY',
+                emoji: '🐒',
+                thai: 'ลิง',
+                hint: 'สัตว์แสนซนชอบกินกล้วย (6 ตัวอักษร)',
+                speakText: 'Monkey',
+                explain: 'M-O-N-K-E-Y (มัง-คี) แปลว่า ลิง'
+              },
+              {
+                word: 'TIGER',
+                emoji: '🐯',
+                thai: 'เสือ',
+                hint: 'สัตว์ป่าลายพาดกลอน (5 ตัวอักษร)',
+                speakText: 'Tiger',
+                explain: 'T-I-G-E-R (ไท-เกอะ) แปลว่า เสือ'
+              },
+              {
+                word: 'BREAD',
+                emoji: '🍞',
+                thai: 'ขนมปัง',
+                hint: 'อาหารทำจากแป้งสาลีอบ (5 ตัวอักษร)',
+                speakText: 'Bread',
+                explain: 'B-R-E-A-D (เบรด) แปลว่า ขนมปัง'
+              },
+              {
+                word: 'WATER',
+                emoji: '💧',
+                thai: 'น้ำดื่ม',
+                hint: 'สิ่งจำเป็นที่เราดื่มทุกวัน (5 ตัวอักษร)',
+                speakText: 'Water',
+                explain: 'W-A-T-E-R (วอ-เทอะ) แปลว่า น้ำ'
+              },
+              {
+                word: 'SALAD',
+                emoji: '🥗',
+                thai: 'สลัดผัก',
+                hint: 'อาหารเพื่อสุขภาพจากผักสด (5 ตัวอักษร)',
+                speakText: 'Salad',
+                explain: 'S-A-L-A-D (แซล-เลิด) แปลว่า สลัด'
+              },
+              {
+                word: 'CHICKEN',
+                emoji: '🍗',
+                thai: 'ไก่ / เนื้อไก่',
+                hint: 'ขึ้นต้นด้วย CH (7 ตัวอักษร)',
+                speakText: 'Chicken',
+                explain: 'C-H-I-C-K-E-N (ชิค-เคิน) แปลว่า ไก่'
+              },
+              {
+                word: 'ORANGE',
+                emoji: '🍊',
+                thai: 'ส้ม',
+                hint: 'ผลไม้รสเปรี้ยวอมหวานสีส้ม (6 ตัวอักษร)',
+                speakText: 'Orange',
+                explain: 'O-R-A-N-G-E (ออ-รินจฺ) แปลว่า ส้ม'
+              }
+            ]
+          },
+          {
+            id: 'p34_q5',
+            number: 5,
+            subGrade: 'ป.4',
+            type: 'quiz_choice',
+            icon: '📅',
+            typeLabel: 'วัน เดือน เวลา & เทศกาล',
+            title: 'ด่านที่ 5: วัน เดือน เวลา และเทศกาล (ป.4)',
+            enTitle: 'Days, Months & Festivals',
+            desc: 'ฝึกคำศัพท์วันในสัปดาห์ เดือนทั้ง 12 การบอกเวลา และเทศกาลสำคัญ',
+            questions: [
+              {
+                category: 'วันในสัปดาห์ (Days of the Week)',
+                emoji: '📆',
+                promptEn: 'Which day comes right AFTER Wednesday?',
+                promptTh: 'วันใดอยู่ถัดจากวันพุธ (Wednesday)?',
+                speakText: 'Which day comes right after Wednesday?',
+                answer: 'Thursday',
+                explain: 'ลำดับวัน: Monday → Tuesday → Wednesday → Thursday (วันพฤหัสบดี)',
+                options: [
+                  { value: 'Tuesday', label: 'Tuesday', sub: 'วันอังคาร' },
+                  { value: 'Thursday', label: 'Thursday', sub: 'วันพฤหัสบดี' },
+                  { value: 'Friday', label: 'Friday', sub: 'วันศุกร์' },
+                  { value: 'Saturday', label: 'Saturday', sub: 'วันเสาร์' }
+                ]
+              },
+              {
+                category: 'เดือน (Months of the Year)',
+                emoji: '🎆',
+                promptEn: 'What is the FIRST month of the year?',
+                promptTh: 'เดือนแรกของปีคือเดือนใด?',
+                speakText: 'What is the first month of the year?',
+                answer: 'January',
+                explain: 'January (แจน-นิว-เออะ-รี) คือเดือนมกราคม (เดือนที่ 1)',
+                options: [
+                  { value: 'January', label: 'January', sub: 'มกราคม' },
+                  { value: 'February', label: 'February', sub: 'กุมภาพันธ์' },
+                  { value: 'March', label: 'March', sub: 'มีนาคม' },
+                  { value: 'December', label: 'December', sub: 'ธันวาคม' }
+                ]
+              },
+              {
+                category: 'เทศกาลไทย (Thai Festivals)',
+                emoji: '💦',
+                promptEn: 'Songkran Festival in Thailand is in ___.',
+                promptTh: 'เทศกาลสงกรานต์ในประเทศไทยตรงกับเดือนใด?',
+                speakText: 'Songkran Festival in Thailand is in April.',
+                answer: 'April',
+                explain: 'เทศกาลสงกรานต์ (13–15 เมษายน) ตรงกับเดือน April',
+                options: [
+                  { value: 'February', label: 'February', sub: 'กุมภาพันธ์' },
+                  { value: 'April', label: 'April', sub: 'เมษายน' },
+                  { value: 'July', label: 'July', sub: 'กรกฎาคม' },
+                  { value: 'November', label: 'November', sub: 'พฤศจิกายน' }
+                ]
+              },
+              {
+                category: 'เทศกาลสากล (Festivals)',
+                emoji: '🎄',
+                promptEn: 'People celebrate Christmas on December ___.',
+                promptTh: 'วันคริสต์มาสตรงกับวันที่เท่าไรของเดือนธันวาคม?',
+                speakText: 'People celebrate Christmas on December 25th.',
+                answer: '25th',
+                explain: 'Christmas Day ตรงกับวันที่ 25 ธันวาคม (December 25th)',
+                options: [
+                  { value: '1st', label: '1st' },
+                  { value: '14th', label: '14th' },
+                  { value: '25th', label: '25th' },
+                  { value: '31st', label: '31st' }
+                ]
+              },
+              {
+                category: 'การบอกเวลา (Telling Time)',
+                emoji: '🕣',
+                promptEn: 'It is 8:30. It is half past ___.',
+                promptTh: 'เวลา 8.30 น. ภาษาอังกฤษเรียกว่าอย่างไร?',
+                speakText: 'It is eight thirty. It is half past eight.',
+                answer: 'eight',
+                explain: 'half past + ชั่วโมง แปลว่า ผ่านมาแล้วครึ่งชั่วโมง (30 นาที) → half past eight',
+                options: [
+                  { value: 'seven', label: 'seven' },
+                  { value: 'eight', label: 'eight' },
+                  { value: 'nine', label: 'nine' },
+                  { value: 'ten', label: 'ten' }
+                ]
+              },
+              {
+                category: 'วันสำคัญ (Special Days)',
+                emoji: '🏮',
+                promptEn: 'We float krathongs on the river during ___.',
+                promptTh: 'เราลอยกระทงในแม่น้ำในช่วงเทศกาลใด?',
+                speakText: 'We float krathongs on the river during Loy Krathong.',
+                answer: 'Loy Krathong',
+                explain: 'Loy Krathong (วันลอยกระทง) มักจัดในคืนวันเพ็ญเดือนพฤศจิกายน',
+                options: [
+                  { value: 'Halloween', label: 'Halloween', sub: 'ฮาโลวีน' },
+                  { value: 'Valentine’s Day', label: 'Valentine’s Day', sub: 'วันวาเลนไทน์' },
+                  { value: 'Loy Krathong', label: 'Loy Krathong', sub: 'ลอยกระทง' },
+                  { value: 'Easter', label: 'Easter', sub: 'อีสเตอร์' }
+                ]
+              },
+              {
+                category: 'ฤดูกาล (Seasons)',
+                emoji: '❄️',
+                promptEn: 'Which season is the COLDEST with snow in many countries?',
+                promptTh: 'ฤดูใดมีอากาศหนาวที่สุดและมีหิมะในหลายประเทศ?',
+                speakText: 'Which season is the coldest?',
+                answer: 'winter',
+                explain: 'winter (วิน-เทอะ) = ฤดูหนาว (summer = ฤดูร้อน, rainy season = ฤดูฝน)',
+                options: [
+                  { value: 'summer', label: 'summer', sub: 'ฤดูร้อน' },
+                  { value: 'spring', label: 'spring', sub: 'ฤดูใบไม้ผลิ' },
+                  { value: 'winter', label: 'winter', sub: 'ฤดูหนาว' },
+                  { value: 'autumn', label: 'autumn', sub: 'ฤดูใบไม้ร่วง' }
+                ]
+              },
+              {
+                category: 'ช่วงเวลาของวัน (Times of Day)',
+                emoji: '🌙',
+                promptEn: 'What do we say to our parents before going to sleep?',
+                promptTh: 'ก่อนเข้านอนตอนกลางคืน เรากล่าวทักทายว่าอย่างไร?',
+                speakText: 'Good night!',
+                answer: 'Good night!',
+                explain: 'Good night! ใช้บอกลาเมื่อจะเข้านอน (Good evening ใช้ทักทายตอนเย็น)',
+                options: [
+                  { value: 'Good morning!', label: 'Good morning!', sub: 'สวัสดีตอนเช้า' },
+                  { value: 'Good afternoon!', label: 'Good afternoon!', sub: 'สวัสดีตอนบ่าย' },
+                  { value: 'Good night!', label: 'Good night!', sub: 'ราตรีสวัสดิ์' },
+                  { value: 'See you at lunch!', label: 'See you at lunch!', sub: 'เจอกันมื้อเที่ยง' }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'p34_q6',
+            number: 6,
+            subGrade: 'ป.4',
+            type: 'typing_spell',
+            icon: '⌨️',
+            typeLabel: 'พิมพ์สะกดคำอาชีพ & สถานที่',
+            title: 'ด่านที่ 6: พิมพ์คำอาชีพและสถานที่ (ป.4)',
+            enTitle: 'Jobs & Places Typing',
+            desc: 'ฟังเสียงคำศัพท์หมวดอาชีพและสถานที่ใกล้ตัว แล้วพิมพ์สะกดให้แม่นยำ',
+            questions: [
+              {
+                word: 'SCHOOL',
+                emoji: '🏫',
+                thai: 'โรงเรียน',
+                hint: 'สถานที่เรียนหนังสือ (6 ตัวอักษร)',
+                speakText: 'School',
+                explain: 'S-C-H-O-O-L (สคูล) แปลว่า โรงเรียน'
+              },
+              {
+                word: 'DOCTOR',
+                emoji: '🩺',
+                thai: 'คุณหมอ',
+                hint: 'ผู้รักษาคนป่วย (6 ตัวอักษร)',
+                speakText: 'Doctor',
+                explain: 'D-O-C-T-O-R (ด็อก-เทอะ) แปลว่า คุณหมอ'
+              },
+              {
+                word: 'POLICE',
+                emoji: '👮',
+                thai: 'ตำรวจ',
+                hint: 'ผู้ดูแลความปลอดภัย (6 ตัวอักษร)',
+                speakText: 'Police',
+                explain: 'P-O-L-I-C-E (พะ-ลีส) แปลว่า ตำรวจ'
+              },
+              {
+                word: 'FARMER',
+                emoji: '👩‍🌾',
+                thai: 'ชาวนา / เกษตรกร',
+                hint: 'ผู้ปลูกข้าวและผัก (6 ตัวอักษร)',
+                speakText: 'Farmer',
+                explain: 'F-A-R-M-E-R (ฟาร์-เมอะ) แปลว่า ชาวนา'
+              },
+              {
+                word: 'MARKET',
+                emoji: '🛒',
+                thai: 'ตลาด',
+                hint: 'สถานที่ซื้อขายอาหารและของสด (6 ตัวอักษร)',
+                speakText: 'Market',
+                explain: 'M-A-R-K-E-T (มาร์-คิท) แปลว่า ตลาด'
+              },
+              {
+                word: 'GARDEN',
+                emoji: '🏡',
+                thai: 'สวน',
+                hint: 'พื้นที่ปลูกต้นไม้และดอกไม้ (6 ตัวอักษร)',
+                speakText: 'Garden',
+                explain: 'G-A-R-D-E-N (การ์-เดิน) แปลว่า สวน'
+              },
+              {
+                word: 'LIBRARY',
+                emoji: '📚',
+                thai: 'ห้องสมุด',
+                hint: 'สถานที่อ่านและยืมหนังสือ (7 ตัวอักษร)',
+                speakText: 'Library',
+                explain: 'L-I-B-R-A-R-Y (ไล-บรารี) แปลว่า ห้องสมุด'
+              },
+              {
+                word: 'KITCHEN',
+                emoji: '🍳',
+                thai: 'ห้องครัว',
+                hint: 'ห้องสำหรับทำอาหารในบ้าน (7 ตัวอักษร)',
+                speakText: 'Kitchen',
+                explain: 'K-I-T-C-H-E-N (คิท-เชิน) แปลว่า ห้องครัว'
+              }
+            ]
           }
         ],
         wordBank: [
@@ -703,7 +1285,11 @@
           { en: 'Bedroom', phonetic: '/ˈbed.ruːm/', th: 'ห้องนอน', emoji: '🛏️', example: 'Keep your bedroom tidy.' },
           { en: 'Rainbow', phonetic: '/ˈreɪn.bəʊ/', th: 'รุ้งกินน้ำ', emoji: '🌈', example: 'There is a rainbow in the sky.' },
           { en: 'Scissors', phonetic: '/ˈsɪz.əz/', th: 'กรรไกร', emoji: '✂️', example: 'Pass me the scissors, please.' },
-          { en: 'Bicycle', phonetic: '/ˈbaɪ.sɪ.kəl/', th: 'รถจักรยาน', emoji: '🚲', example: 'He rides a blue bicycle.' }
+          { en: 'Bicycle', phonetic: '/ˈbaɪ.sɪ.kəl/', th: 'รถจักรยาน', emoji: '🚲', example: 'He rides a blue bicycle.' },
+          { en: 'Thursday', phonetic: '/ˈθɜːz.deɪ/', th: 'วันพฤหัสบดี', emoji: '📆', example: 'We have art class on Thursday.' },
+          { en: 'January', phonetic: '/ˈdʒæn.ju.ər.i/', th: 'เดือนมกราคม', emoji: '🎆', example: 'New Year is in January.' },
+          { en: 'Kitchen', phonetic: '/ˈkɪtʃ.ən/', th: 'ห้องครัว', emoji: '🍳', example: 'Mom is cooking in the kitchen.' },
+          { en: 'Market', phonetic: '/ˈmɑː.kɪt/', th: 'ตลาด', emoji: '🛒', example: 'We buy fresh fruit at the market.' }
         ]
       },
 
@@ -718,11 +1304,12 @@
         emoji: '🏰',
         cefr: 'A1.2–A2.1',
         defaultTtsRate: 1.0,
-        summary: 'เรียงคำสร้างประโยค ฝึกไวยากรณ์ (Tense, เปรียบเทียบ, บุพบท) บทสนทนา และอ่านจับใจความ',
+        summary: 'แยกฝึก ป.5 และ ป.6 · เรียงประโยค ไวยากรณ์ บทสนทนา การอ่าน และพิมพ์คำศัพท์จากบริบท',
         quests: [
           {
             id: 'p56_q1',
             number: 1,
+            subGrade: 'ป.5',
             type: 'sentence_order',
             icon: '🧱',
             typeLabel: 'เรียงคำสร้างประโยค',
@@ -777,6 +1364,7 @@
           {
             id: 'p56_q2',
             number: 2,
+            subGrade: 'ป.5',
             type: 'quiz_choice',
             icon: '📘',
             typeLabel: 'พิชิตไวยากรณ์น่ารู้',
@@ -909,6 +1497,7 @@
           {
             id: 'p56_q3',
             number: 3,
+            subGrade: 'ป.6',
             type: 'quiz_choice',
             icon: '💭',
             typeLabel: 'บทสนทนา & อ่านจับใจความ',
@@ -1053,10 +1642,228 @@
                 ]
               }
             ]
+          },
+          {
+            id: 'p56_q4',
+            number: 4,
+            subGrade: 'ป.5',
+            type: 'typing_spell',
+            icon: '⌨️',
+            typeLabel: 'พิมพ์สะกดคำวิทย์ & โลกกว้าง',
+            title: 'ด่านที่ 4: พิมพ์คำศัพท์วิทย์และโลกกว้าง (ป.5)',
+            enTitle: 'Science & World Typing',
+            desc: 'ฟังเสียงคำศัพท์วิชาวิทยาศาสตร์ สิ่งแวดล้อม และการเดินทาง แล้วพิมพ์สะกดให้ถูกต้อง',
+            questions: [
+              {
+                word: 'SCIENCE',
+                emoji: '🔬',
+                thai: 'วิชาวิทยาศาสตร์',
+                hint: 'ขึ้นต้นด้วย SC (7 ตัวอักษร)',
+                speakText: 'Science',
+                explain: 'S-C-I-E-N-C-E (ไซ-เอินซฺ) แปลว่า วิทยาศาสตร์'
+              },
+              {
+                word: 'PLANET',
+                emoji: '🪐',
+                thai: 'ดาวเคราะห์',
+                hint: 'โลกและดาวอังคารเป็น ___ (6 ตัวอักษร)',
+                speakText: 'Planet',
+                explain: 'P-L-A-N-E-T (แพลน-นิท) แปลว่า ดาวเคราะห์'
+              },
+              {
+                word: 'WEATHER',
+                emoji: '🌤️',
+                thai: 'สภาพอากาศ',
+                hint: 'ขึ้นต้นด้วย WEA (7 ตัวอักษร)',
+                speakText: 'Weather',
+                explain: 'W-E-A-T-H-E-R (เวท-เธอะ) แปลว่า สภาพอากาศ'
+              },
+              {
+                word: 'MUSEUM',
+                emoji: '🏛️',
+                thai: 'พิพิธภัณฑ์',
+                hint: 'สถานที่จัดแสดงประวัติศาสตร์และศิลปะ (6 ตัวอักษร)',
+                speakText: 'Museum',
+                explain: 'M-U-S-E-U-M (มิว-เซียม) แปลว่า พิพิธภัณฑ์'
+              },
+              {
+                word: 'AIRPORT',
+                emoji: '🛫',
+                thai: 'สนามบิน / ท่าอากาศยาน',
+                hint: 'air + port (7 ตัวอักษร)',
+                speakText: 'Airport',
+                explain: 'A-I-R-P-O-R-T (แอร์-พอร์ท) แปลว่า สนามบิน'
+              },
+              {
+                word: 'HEALTHY',
+                emoji: '🥦',
+                thai: 'สุขภาพดี / ดีต่อสุขภาพ',
+                hint: 'health + y (7 ตัวอักษร)',
+                speakText: 'Healthy',
+                explain: 'H-E-A-L-T-H-Y (เฮล-ธี) แปลว่า มีสุขภาพดี'
+              },
+              {
+                word: 'COUNTRY',
+                emoji: '🗺️',
+                thai: 'ประเทศ / ชนบท',
+                hint: 'ขึ้นต้นด้วย COUN (7 ตัวอักษร)',
+                speakText: 'Country',
+                explain: 'C-O-U-N-T-R-Y (คัน-ทรี) แปลว่า ประเทศ'
+              },
+              {
+                word: 'HOLIDAY',
+                emoji: '🏖️',
+                thai: 'วันหยุดพักผ่อน',
+                hint: 'ขึ้นต้นด้วย HOLI (7 ตัวอักษร)',
+                speakText: 'Holiday',
+                explain: 'H-O-L-I-D-A-Y (ฮอล-ลิ-เดย์) แปลว่า วันหยุด'
+              }
+            ]
+          },
+          {
+            id: 'p56_q5',
+            number: 5,
+            subGrade: 'ป.6',
+            type: 'sentence_order',
+            icon: '🚀',
+            typeLabel: 'เรียงประโยคซับซ้อน & อนาคต',
+            title: 'ด่านที่ 5: เรียงประโยคอนาคตและเหตุผล (ป.6)',
+            enTitle: 'Future & Reasons Builder',
+            desc: 'ฝึกเรียงโครงสร้างประโยคอนาคต (going to / will) ประโยคเชื่อมเหตุผล และคำขอร้องสุภาพ',
+            questions: [
+              {
+                words: ['We', 'are', 'going', 'to', 'visit', 'Chiang', 'Mai.'],
+                thaiPrompt: 'พวกเรากำลังจะไปเที่ยวเชียงใหม่',
+                structureNote: 'Subject + is/am/are + going to + V1',
+                explain: 'be going to + V1 ใช้บอกแผนการที่ตั้งใจจะทำในอนาคต'
+              },
+              {
+                words: ['Could', 'you', 'please', 'open', 'the', 'window?'],
+                thaiPrompt: 'คุณช่วยกรุณาเปิดหน้าต่างหน่อยได้ไหม?',
+                structureNote: 'Could you please + V1 + Object?',
+                explain: 'Could you please...? เป็นประโยคขอความช่วยเหลืออย่างสุภาพ'
+              },
+              {
+                words: ['I', 'stayed', 'at', 'home', 'because', 'it', 'rained.'],
+                thaiPrompt: 'ฉันอยู่บ้านเพราะว่าฝนตก',
+                structureNote: 'Result + because + Reason',
+                explain: 'ใช้คำเชื่อม because (เพราะว่า) เพื่อบอกเหตุผลตามหลัง'
+              },
+              {
+                words: ['Which', 'sport', 'is', 'more', 'exciting', 'than', 'golf?'],
+                thaiPrompt: 'กีฬาชนิดใดน่าตื่นเต้นกว่ากอล์ฟ?',
+                structureNote: 'Which + Noun + is + more + Adj + than + Noun?',
+                explain: 'คำคุณศัพท์ยาว (exciting) ขั้นกว่าใช้ more + adj + than'
+              },
+              {
+                words: ['She', 'will', 'become', 'a', 'good', 'doctor.'],
+                thaiPrompt: 'เธอจะได้เป็นคุณหมอที่ดีในอนาคต',
+                structureNote: 'Subject + will + V1 + Noun',
+                explain: 'will (จะ) ใช้คาดการณ์อนาคต ตามด้วยกริยาช่อง 1 ไม่ผัน (become)'
+              },
+              {
+                words: ['Have', 'you', 'ever', 'eaten', 'mango', 'sticky', 'rice?'],
+                thaiPrompt: 'คุณเคยทานข้าวเหนียวมะม่วงมาก่อนไหม?',
+                structureNote: 'Have/Has + Subject + ever + V3?',
+                explain: 'Present Perfect (Have you ever + V3?) ใช้ถามประสบการณ์ชีวิต'
+              },
+              {
+                words: ['Turn', 'right', 'at', 'the', 'corner', 'and', 'stop.'],
+                thaiPrompt: 'เลี้ยวขวาตรงหัวมุมแล้วหยุด',
+                structureNote: 'Imperative Verb + Preposition + Place',
+                explain: 'ประโยคบอกทาง/คำสั่งขึ้นต้นด้วยกริยาช่อง 1 (Turn right)'
+              }
+            ]
+          },
+          {
+            id: 'p56_q6',
+            number: 6,
+            subGrade: 'ป.6',
+            type: 'typing_spell',
+            icon: '⌨️',
+            typeLabel: 'พิมพ์คำศัพท์จากบริบทประโยค',
+            title: 'ด่านที่ 6: พิมพ์เติมคำในประโยค (ป.6)',
+            enTitle: 'Context Spelling (P.6)',
+            desc: 'อ่านประโยคภาษาอังกฤษและคำใบ้ แล้วพิมพ์สะกดคำศัพท์ที่หายไปให้ถูกต้อง',
+            questions: [
+              {
+                word: 'YESTERDAY',
+                emoji: '📅',
+                contextEn: 'We went to the beach ___.',
+                thai: 'เมื่อวานนี้ (9 ตัวอักษร)',
+                hint: 'ตรงข้ามกับ tomorrow (ขึ้นต้นด้วย Y)',
+                speakText: 'Yesterday. We went to the beach yesterday.',
+                explain: 'Y-E-S-T-E-R-D-A-Y (เยส-เทอะ-เดย์) แปลว่า เมื่อวานนี้'
+              },
+              {
+                word: 'TOMORROW',
+                emoji: '🌅',
+                contextEn: 'They will have an English test ___.',
+                thai: 'พรุ่งนี้ (8 ตัวอักษร)',
+                hint: 'วันถัดจากวันนี้ (ขึ้นต้นด้วย TO)',
+                speakText: 'Tomorrow. They will have an English test tomorrow.',
+                explain: 'T-O-M-O-R-R-O-W (ทะ-มอ-โรว) แปลว่า พรุ่งนี้'
+              },
+              {
+                word: 'HOSPITAL',
+                emoji: '🏥',
+                contextEn: 'Doctors and nurses work at the ___.',
+                thai: 'โรงพยาบาล (8 ตัวอักษร)',
+                hint: 'สถานที่รักษาผู้ป่วย (ขึ้นต้นด้วย HOS)',
+                speakText: 'Hospital. Doctors and nurses work at the hospital.',
+                explain: 'H-O-S-P-I-T-A-L (ฮอส-พิ-เทิล) แปลว่า โรงพยาบาล'
+              },
+              {
+                word: 'UMBRELLA',
+                emoji: '☔',
+                contextEn: 'Don’t forget your ___ on a rainy day.',
+                thai: 'ร่ม (8 ตัวอักษร)',
+                hint: 'ของใช้สำหรับกันฝน (ขึ้นต้นด้วย UM)',
+                speakText: 'Umbrella. Do not forget your umbrella on a rainy day.',
+                explain: 'U-M-B-R-E-L-L-A (อัม-เบรล-ละ) แปลว่า ร่ม'
+              },
+              {
+                word: 'BICYCLE',
+                emoji: '🚲',
+                contextEn: 'He likes to ride his ___ in the park.',
+                thai: 'รถจักรยาน (7 ตัวอักษร)',
+                hint: 'ยานพาหนะ 2 ล้อที่ใช้ปั่น (ขึ้นต้นด้วย BI)',
+                speakText: 'Bicycle. He likes to ride his bicycle in the park.',
+                explain: 'B-I-C-Y-C-L-E (ไบ-ซิ-เคิล) แปลว่า รถจักรยาน'
+              },
+              {
+                word: 'BREAKFAST',
+                emoji: '🍳',
+                contextEn: '___ is the first meal of the day.',
+                thai: 'อาหารเช้า (9 ตัวอักษร)',
+                hint: 'break + fast (ขึ้นต้นด้วย BR)',
+                speakText: 'Breakfast is the first meal of the day.',
+                explain: 'B-R-E-A-K-F-A-S-T (เบรค-เฟิสทฺ) แปลว่า อาหารเช้า'
+              },
+              {
+                word: 'ELEPHANT',
+                emoji: '🐘',
+                contextEn: 'An ___ is the national animal of Thailand.',
+                thai: 'ช้าง (8 ตัวอักษร)',
+                hint: 'ขึ้นต้นด้วย ELE (มี ph ออกเสียง /f/)',
+                speakText: 'Elephant. An elephant is the national animal of Thailand.',
+                explain: 'E-L-E-P-H-A-N-T (เอล-ลิ-เฟินทฺ) แปลว่า ช้าง'
+              },
+              {
+                word: 'COMPUTER',
+                emoji: '💻',
+                contextEn: 'Students learn coding on a ___.',
+                thai: 'คอมพิวเตอร์ (8 ตัวอักษร)',
+                hint: 'ขึ้นต้นด้วย COM (8 ตัวอักษร)',
+                speakText: 'Computer. Students learn coding on a computer.',
+                explain: 'C-O-M-P-U-T-E-R (คอม-พิว-เทอะ) แปลว่า คอมพิวเตอร์'
+              }
+            ]
           }
         ],
         wordBank: [
           { en: 'Yesterday', phonetic: '/ˈjes.tə.deɪ/', th: 'เมื่อวานนี้', emoji: '📅', example: 'We played badminton yesterday.' },
+          { en: 'Tomorrow', phonetic: '/təˈmɒr.əʊ/', th: 'พรุ่งนี้', emoji: '🌅', example: 'We will visit the zoo tomorrow.' },
           { en: 'Weekend', phonetic: '/ˌwiːkˈend/', th: 'วันหยุดสุดสัปดาห์', emoji: '🏕️', example: 'What did you do last weekend?' },
           { en: 'Bigger', phonetic: '/ˈbɪɡ.ər/', th: 'ใหญ่กว่า', emoji: '🐘', example: 'A whale is bigger than a dolphin.' },
           { en: 'Highest', phonetic: '/ˈhaɪ.ɪst/', th: 'สูงที่สุด', emoji: '🏔️', example: 'That is the highest mountain.' },
@@ -1069,7 +1876,10 @@
           { en: 'Free time', phonetic: '/friː taɪm/', th: 'เวลาว่าง', emoji: '🎨', example: 'I draw comics in my free time.' },
           { en: 'Aquarium', phonetic: '/əˈkweə.ri.əm/', th: 'พิพิธภัณฑ์สัตว์น้ำ', emoji: '🐠', example: 'We saw sea turtles at the aquarium.' },
           { en: 'How much', phonetic: '/haʊ mʌtʃ/', th: 'ราคาเท่าไร / มากแค่ไหน', emoji: '💰', example: 'How much is this comic book?' },
-          { en: 'Science', phonetic: '/ˈsaɪ.əns/', th: 'วิทยาศาสตร์', emoji: '🔬', example: 'Science helps us understand nature.' }
+          { en: 'Science', phonetic: '/ˈsaɪ.əns/', th: 'วิทยาศาสตร์', emoji: '🔬', example: 'Science helps us understand nature.' },
+          { en: 'Planet', phonetic: '/ˈplæn.ɪt/', th: 'ดาวเคราะห์', emoji: '🪐', example: 'Earth is a blue planet.' },
+          { en: 'Airport', phonetic: '/ˈeə.pɔːt/', th: 'สนามบิน', emoji: '🛫', example: 'Take a taxi to the airport.' },
+          { en: 'Healthy', phonetic: '/ˈhel.θi/', th: 'สุขภาพดี', emoji: '🥦', example: 'Vegetables keep you healthy.' }
         ]
       }
     ]

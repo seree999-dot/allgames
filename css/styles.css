@@ -538,6 +538,37 @@ img {
   vertical-align: middle;
 }
 
+/* Sub-Grade Filter Bar */
+.subgrade-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.subgrade-chip {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-soft);
+  background-color: var(--bg-surface);
+  color: var(--ink-secondary);
+  font-size: 0.86rem;
+  font-weight: 800;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.subgrade-chip:hover {
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+.subgrade-chip.is-active {
+  background-color: var(--accent);
+  border-color: var(--accent-dark);
+  color: #ffffff;
+}
+
 /* Quest Cards Grid */
 .quest-grid {
   display: grid;
@@ -597,6 +628,24 @@ img {
   color: hsl(38, 22%, 82%);
 }
 
+.quest-tags-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.quest-subgrade-pill {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #ffffff;
+  background-color: var(--accent);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
 .quest-type-tag {
   display: inline-block;
   font-size: 0.78rem;
@@ -605,7 +654,6 @@ img {
   background-color: var(--accent-soft);
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  margin-bottom: 8px;
 }
 
 .quest-title {
@@ -1034,6 +1082,139 @@ img {
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 12px;
+}
+
+/* Typing & Spelling Challenge */
+.typing-context-en {
+  margin: 4px auto 8px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  max-width: 560px;
+}
+
+.typing-slots-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+  padding: 12px;
+  background-color: var(--bg-subtle);
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.typing-slots-row.is-correct {
+  background-color: var(--correct-soft);
+  border-style: solid;
+  border-color: var(--correct);
+}
+
+.typing-slots-row.is-wrong {
+  background-color: var(--wrong-soft);
+  border-style: solid;
+  border-color: var(--wrong);
+}
+
+.typing-slot {
+  width: 44px;
+  height: 52px;
+  border-radius: 12px;
+  border: 2px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+}
+
+.typing-slot.is-filled {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+.typing-slot.is-cursor {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.typing-slot.is-correct {
+  background-color: var(--bg-surface);
+  border-color: var(--correct);
+  color: var(--correct-dark);
+}
+
+.typing-slot.is-wrong {
+  background-color: var(--bg-surface);
+  border-color: var(--wrong);
+  color: var(--wrong-dark);
+}
+
+.typing-hint-tip {
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0 0 10px;
+}
+
+.virtual-kb {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 14px;
+  width: 100%;
+}
+
+.virtual-kb-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.vkey-btn {
+  flex: 1 1 0;
+  max-width: 44px;
+  min-width: 24px;
+  height: 44px;
+  padding: 6px 2px;
+  border-radius: 10px;
+  border: 2px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  box-shadow: 0 3px 0 var(--border-strong);
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.vkey-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.vkey-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+
+.vkey-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* Memory Match Grid (P.1-2 Quest 3) */
@@ -1589,5 +1770,28 @@ img {
 
   .word-mask-display {
     font-size: 1.85rem;
+  }
+
+  .game-stage-card {
+    padding: 14px 10px;
+  }
+
+  .typing-slot {
+    width: 34px;
+    height: 44px;
+    font-size: 1.15rem;
+    border-radius: 9px;
+  }
+
+  .virtual-kb-row {
+    gap: 4px;
+  }
+
+  .vkey-btn {
+    height: 40px;
+    min-width: 0;
+    font-size: 0.9rem;
+    padding: 4px 1px;
+    border-radius: 8px;
   }
 }

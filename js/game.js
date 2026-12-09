@@ -20,6 +20,7 @@
   const state = {
     save: loadSave(),
     activeTierId: 'p12',
+    activeSubGrade: 'all',
     wordBankTierId: 'p12',
     showThaiHintInListen: true,
     session: null
@@ -114,8 +115,20 @@
     return tier.quests.reduce((sum, q) => sum + (state.save.questStars[q.id] || 0), 0);
   }
 
+  function countTierMaxStars(tierId) {
+    return getTierById(tierId).quests.length * 3;
+  }
+
   function countTotalStars() {
     return global.GAME_DATA.tiers.reduce((sum, t) => sum + countTierStars(t.id), 0);
+  }
+
+  function countTotalMaxStars() {
+    return global.GAME_DATA.tiers.reduce((sum, t) => sum + countTierMaxStars(t.id), 0);
+  }
+
+  function countTotalQuests() {
+    return global.GAME_DATA.tiers.reduce((sum, t) => sum + t.quests.length, 0);
   }
 
   function getAllQuestsFlat() {
@@ -137,6 +150,7 @@
     resultView: document.getElementById('result-view'),
     gameStage: document.getElementById('game-stage'),
     resultCard: document.getElementById('result-card'),
+    subgradeFilterBar: document.getElementById('subgrade-filter-bar'),
     questGrid: document.getElementById('quest-grid'),
     tierOverviewTitle: document.getElementById('tier-overview-title'),
     tierOverviewSummary: document.getElementById('tier-overview-summary'),
@@ -164,12 +178,18 @@
     const avatar = getAvatarById(state.save.avatarId);
     const lvl = getLevelInfo(state.save.xp);
     const totalStars = countTotalStars();
+    const maxStars = countTotalMaxStars();
 
     dom.headerAvatar.textContent = avatar.emoji;
     dom.headerName.textContent = state.save.name || 'นักสำรวจน้อย';
     dom.headerLevel.textContent = `Lv.${lvl.current.level} · ${lvl.current.en} (${state.save.xp} XP)`;
     dom.headerXpFill.style.width = `${lvl.progressPct}%`;
-    dom.headerStarsText.textContent = `${totalStars} / 27`;
+    dom.headerStarsText.textContent = `${totalStars} / ${maxStars}`;
+
+    const heroQuestStat = document.getElementById('hero-quest-stat');
+    if (heroQuestStat) {
+      heroQuestStat.textContent = `🎮 ${countTotalQuests()} ด่าน (7 รูปแบบมินิเกม)`;
+    }
 
     const soundOn = global.AudioEngine.isEnabled();
     dom.btnSound.textContent = soundOn ? '🔊' : '🔇';
@@ -178,6 +198,9 @@
   }
 
   function switchTier(tierId) {
+    if (state.activeTierId !== tierId) {
+      state.activeSubGrade = 'all';
+    }
     state.activeTierId = tierId;
     const tier = getTierById(tierId);
     document.body.setAttribute('data-tier', tier.id);
@@ -195,18 +218,54 @@
   function renderHomeTier() {
     const tier = getTierById(state.activeTierId);
 
-    // Update all 3 tier star counts
+    // Update all 3 tier star counts dynamically
     global.GAME_DATA.tiers.forEach((t) => {
       const el = document.getElementById(`tier-stars-${t.id}`);
       if (el) {
-        el.textContent = `⭐ ${countTierStars(t.id)}/9`;
+        el.textContent = `⭐ ${countTierStars(t.id)}/${countTierMaxStars(t.id)}`;
       }
     });
 
     dom.tierOverviewTitle.innerHTML = `${tier.emoji} ชั้น ${escHtml(tier.gradeLabel)} · ${escHtml(tier.levelLabel)} <span class="tier-cefr-pill">${escHtml(tier.cefr)}</span>`;
     dom.tierOverviewSummary.textContent = tier.summary;
 
-    const cardsHtml = tier.quests
+    // Render sub-grade filter chips (e.g., ทั้งหมด / ชั้น ป.1 / ชั้น ป.2)
+    const subGrades = [];
+    tier.quests.forEach((q) => {
+      if (q.subGrade && !subGrades.includes(q.subGrade)) {
+        subGrades.push(q.subGrade);
+      }
+    });
+
+    if (state.activeSubGrade !== 'all' && !subGrades.includes(state.activeSubGrade)) {
+      state.activeSubGrade = 'all';
+    }
+
+    if (dom.subgradeFilterBar) {
+      const filterButtons = [
+        `<button id="subgrade-btn-all" type="button" class="subgrade-chip ${state.activeSubGrade === 'all' ? 'is-active' : ''}" data-subgrade="all">ทั้งหมด (${tier.quests.length} ด่าน)</button>`
+      ].concat(
+        subGrades.map((sg) => {
+          const count = tier.quests.filter((q) => q.subGrade === sg).length;
+          return `<button id="subgrade-btn-${escHtml(sg)}" type="button" class="subgrade-chip ${state.activeSubGrade === sg ? 'is-active' : ''}" data-subgrade="${escHtml(sg)}">ชั้น ${escHtml(sg)} (${count} ด่าน)</button>`;
+        })
+      );
+      dom.subgradeFilterBar.innerHTML = filterButtons.join('');
+      dom.subgradeFilterBar.querySelectorAll('.subgrade-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          global.AudioEngine.playClick();
+          state.activeSubGrade = btn.getAttribute('data-subgrade');
+          renderHomeTier();
+        });
+      });
+    }
+
+    const visibleQuests =
+      state.activeSubGrade === 'all'
+        ? tier.quests
+        : tier.quests.filter((q) => q.subGrade === state.activeSubGrade);
+
+    const cardsHtml = visibleQuests
       .map((q) => {
         const stars = state.save.questStars[q.id] || 0;
         const best = state.save.questBestScores[q.id];
@@ -223,7 +282,10 @@
                 <div class="quest-icon-box" aria-hidden="true">${q.icon}</div>
                 <div class="quest-stars" aria-label="ได้ ${stars} จาก 3 ดาว">${starsHtml}</div>
               </div>
-              <span class="quest-type-tag">${escHtml(q.typeLabel)}</span>
+              <div class="quest-tags-row">
+                ${q.subGrade ? `<span class="quest-subgrade-pill">ชั้น ${escHtml(q.subGrade)}</span>` : ''}
+                <span class="quest-type-tag">${escHtml(q.typeLabel)}</span>
+              </div>
               <h4 class="quest-title">${escHtml(q.title)}</h4>
               <p class="quest-en-sub">${escHtml(q.enTitle)}</p>
               <p class="quest-desc">${escHtml(q.desc)}</p>
@@ -289,6 +351,8 @@
       tiles: [],
       placedIndices: [],
       hintUsed: false,
+      // Typing Challenge state
+      typedChars: [],
       // Memory Match state
       memory: null
     };
@@ -302,12 +366,13 @@
     showView('game');
     renderGameStage();
 
-    // Gentle auto-speak on listen_pick first render if sound is enabled
-    if (quest.type === 'listen_pick') {
+    // Gentle auto-speak on listen_pick and typing_spell first render
+    if (quest.type === 'listen_pick' || quest.type === 'typing_spell') {
       const q = quest.questions[0];
+      const textToSpeak = q.speakText || q.word;
       setTimeout(() => {
         if (state.session && state.session.quest.id === quest.id && state.session.qIndex === 0) {
-          global.AudioEngine.speak(q.speakText, {
+          global.AudioEngine.speak(textToSpeak, {
             buttonEl: document.getElementById('btn-speak-normal')
           });
         }
@@ -321,6 +386,7 @@
     s.answered = false;
     s.lastResult = null;
     s.placedIndices = [];
+    s.typedChars = [];
     s.hintUsed = false;
 
     if (s.quest.type === 'word_scramble') {
@@ -499,6 +565,24 @@
         </div>
       `;
       interactionHtml = renderBuilderHtml('word');
+    } else if (s.quest.type === 'typing_spell') {
+      const contextHtml = q.contextEn
+        ? `<div class="typing-context-en">${escHtml(q.contextEn)}</div>`
+        : '';
+      promptHtml = `
+        <div class="stage-prompt-box">
+          <div class="prompt-category">⌨️ พิมพ์สะกดคำภาษาอังกฤษ (${q.word.length} ตัวอักษร)</div>
+          <div class="prompt-emoji-hero" aria-hidden="true">${q.emoji}</div>
+          ${contextHtml}
+          <p class="prompt-question-text">${escHtml(q.thai)}</p>
+          <p class="prompt-thai-hint">คำใบ้: ${escHtml(q.hint)}</p>
+          <div class="audio-controls-row">
+            <button id="btn-speak-normal" type="button" class="btn-tactile btn-speak">🔊 ฟังเสียงคำศัพท์</button>
+            <button id="btn-speak-slow" type="button" class="btn-tactile btn-speak">🐢 ฟังช้าๆ</button>
+          </div>
+        </div>
+      `;
+      interactionHtml = renderTypingSpellHtml(q);
     }
 
     const feedbackHtml = s.answered ? renderFeedbackHtml(q) : '';
@@ -667,6 +751,95 @@
     `;
   }
 
+  function renderTypingSpellHtml(q) {
+    const s = state.session;
+    const targetUpper = q.word.toUpperCase();
+    const len = targetUpper.length;
+
+    let trayCls = '';
+    if (s.answered && s.lastResult) {
+      trayCls = s.lastResult.isCorrect ? 'is-correct' : 'is-wrong';
+    }
+
+    const slotsHtml = Array.from({ length: len }, (_, idx) => {
+      const ch = s.typedChars[idx] || '';
+      const isCursor = !s.answered && idx === s.typedChars.length;
+      let slotCls = ch ? 'is-filled' : '';
+      if (isCursor) slotCls += ' is-cursor';
+      if (s.answered && s.lastResult) {
+        slotCls = ch === targetUpper[idx] ? 'is-correct' : 'is-wrong';
+      }
+      return `<div class="typing-slot ${slotCls}">${escHtml(ch)}</div>`;
+    }).join('');
+
+    const kbRows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+    const kbHtml = kbRows
+      .map(
+        (row) => `
+        <div class="virtual-kb-row">
+          ${row
+            .split('')
+            .map(
+              (ch) => `
+              <button
+                id="vkey-${ch}"
+                type="button"
+                class="vkey-btn"
+                data-vkey="${ch}"
+                ${s.answered ? 'disabled' : ''}
+              >
+                ${ch}
+              </button>
+            `
+            )
+            .join('')}
+        </div>
+      `
+      )
+      .join('');
+
+    const controlsHtml = s.answered
+      ? ''
+      : `
+        <div class="builder-actions">
+          <button id="btn-type-hint" type="button" class="btn-tactile">💡 ใบ้ 1 ตัว</button>
+          <button
+            id="btn-type-backspace"
+            type="button"
+            class="btn-tactile"
+            ${s.typedChars.length === 0 ? 'disabled' : ''}
+          >
+            ⌫ ลบ
+          </button>
+          <button
+            id="btn-type-clear"
+            type="button"
+            class="btn-tactile"
+            ${s.typedChars.length === 0 ? 'disabled' : ''}
+          >
+            🔄 ล้าง
+          </button>
+          <button
+            id="btn-type-check"
+            type="button"
+            class="btn-tactile btn-primary"
+            ${s.typedChars.length < len ? 'disabled' : ''}
+          >
+            ✅ ตรวจคำตอบ
+          </button>
+        </div>
+      `;
+
+    return `
+      <div id="typing-slots-row" class="typing-slots-row ${trayCls}" aria-label="ช่องพิมพ์คำศัพท์">
+        ${slotsHtml}
+      </div>
+      <p class="typing-hint-tip">พิมพ์จากคีย์บอร์ด หรือแตะปุ่มตัวอักษรด้านล่าง (${s.typedChars.length}/${len})</p>
+      <div id="virtual-kb" class="virtual-kb">${kbHtml}</div>
+      ${controlsHtml}
+    `;
+  }
+
   function renderFeedbackHtml(q) {
     const s = state.session;
     const isCorrect = s.lastResult && s.lastResult.isCorrect;
@@ -676,6 +849,8 @@
         ? q.fullWord
         : s.quest.type === 'word_scramble'
         ? q.word
+        : s.quest.type === 'typing_spell'
+        ? q.speakText || q.word
         : s.quest.type === 'sentence_order'
         ? q.words.join(' ')
         : q.speakText || q.answer;
@@ -683,7 +858,7 @@
     const correctAnswerText =
       s.quest.type === 'first_letter'
         ? `${q.fullWord} (${q.thai})`
-        : s.quest.type === 'word_scramble'
+        : s.quest.type === 'word_scramble' || s.quest.type === 'typing_spell'
         ? `${q.word} (${q.thai})`
         : s.quest.type === 'sentence_order'
         ? q.words.join(' ')
@@ -733,6 +908,8 @@
         ? q.fullWord
         : s.quest.type === 'word_scramble'
         ? q.word
+        : s.quest.type === 'typing_spell'
+        ? q.speakText || q.word
         : s.quest.type === 'sentence_order'
         ? q.words.join(' ')
         : q.speakText
@@ -813,6 +990,44 @@
     if (btnTileCheck) {
       btnTileCheck.addEventListener('click', () => {
         submitBuilderAnswer();
+      });
+    }
+
+    // Typing & Spelling Challenge virtual keyboard & buttons
+    dom.gameStage.querySelectorAll('.vkey-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        typeAppendChar(btn.getAttribute('data-vkey'));
+      });
+    });
+
+    const btnTypeBackspace = document.getElementById('btn-type-backspace');
+    if (btnTypeBackspace) {
+      btnTypeBackspace.addEventListener('click', () => {
+        typeBackspace();
+      });
+    }
+
+    const btnTypeClear = document.getElementById('btn-type-clear');
+    if (btnTypeClear) {
+      btnTypeClear.addEventListener('click', () => {
+        if (s.answered) return;
+        global.AudioEngine.playClick();
+        s.typedChars = [];
+        renderGameStage();
+      });
+    }
+
+    const btnTypeHint = document.getElementById('btn-type-hint');
+    if (btnTypeHint) {
+      btnTypeHint.addEventListener('click', () => {
+        applyTypingHint();
+      });
+    }
+
+    const btnTypeCheck = document.getElementById('btn-type-check');
+    if (btnTypeCheck) {
+      btnTypeCheck.addEventListener('click', () => {
+        submitTypingAnswer();
       });
     }
 
@@ -906,6 +1121,66 @@
     }, 260);
   }
 
+  function typeAppendChar(ch) {
+    const s = state.session;
+    if (!s || s.answered || s.quest.type !== 'typing_spell') return;
+    const q = s.quest.questions[s.qIndex];
+    if (s.typedChars.length >= q.word.length) return;
+    global.AudioEngine.playClick();
+    s.typedChars.push(String(ch).toUpperCase());
+    renderGameStage();
+  }
+
+  function typeBackspace() {
+    const s = state.session;
+    if (!s || s.answered || s.quest.type !== 'typing_spell') return;
+    if (s.typedChars.length === 0) return;
+    global.AudioEngine.playClick();
+    s.typedChars.pop();
+    renderGameStage();
+  }
+
+  function applyTypingHint() {
+    const s = state.session;
+    if (!s || s.answered || s.quest.type !== 'typing_spell') return;
+    const q = s.quest.questions[s.qIndex];
+    const targetUpper = q.word.toUpperCase();
+
+    let validPrefixLen = 0;
+    while (
+      validPrefixLen < s.typedChars.length &&
+      validPrefixLen < targetUpper.length &&
+      s.typedChars[validPrefixLen] === targetUpper[validPrefixLen]
+    ) {
+      validPrefixLen++;
+    }
+
+    s.typedChars = s.typedChars.slice(0, validPrefixLen);
+    if (validPrefixLen < targetUpper.length) {
+      global.AudioEngine.playFlip();
+      s.typedChars.push(targetUpper[validPrefixLen]);
+      s.hintUsed = true;
+    }
+    renderGameStage();
+  }
+
+  function submitTypingAnswer() {
+    const s = state.session;
+    if (!s || s.answered || s.quest.type !== 'typing_spell') return;
+    const q = s.quest.questions[s.qIndex];
+    if (s.typedChars.length < q.word.length) return;
+
+    const typedWord = s.typedChars.join('');
+    const isCorrect = typedWord === q.word.toUpperCase();
+    recordOutcome(isCorrect, typedWord);
+
+    setTimeout(() => {
+      global.AudioEngine.speak(q.speakText || q.word, {
+        buttonEl: document.getElementById('btn-feedback-speak')
+      });
+    }, 260);
+  }
+
   function recordOutcome(isCorrect, chosenValue) {
     const s = state.session;
     s.answered = true;
@@ -934,11 +1209,12 @@
       prepareQuestionState();
       renderGameStage();
 
-      if (s.quest.type === 'listen_pick') {
+      if (s.quest.type === 'listen_pick' || s.quest.type === 'typing_spell') {
         const q = s.quest.questions[s.qIndex];
+        const textToSpeak = q.speakText || q.word;
         setTimeout(() => {
           if (state.session && state.session.quest.id === s.quest.id) {
-            global.AudioEngine.speak(q.speakText, {
+            global.AudioEngine.speak(textToSpeak, {
               buttonEl: document.getElementById('btn-speak-normal')
             });
           }
@@ -1172,6 +1448,10 @@
     if (starsEarned === 3) grant('perfect_stars');
     if (sessionCombo >= 5 || state.save.maxComboEver >= 5) grant('combo_5');
 
+    if (state.session && state.session.quest.type === 'typing_spell') {
+      grant('typing_wizard');
+    }
+
     const isTierComplete = (tierId) =>
       getTierById(tierId).quests.every((q) => (state.save.questStars[q.id] || 0) >= 1);
 
@@ -1179,7 +1459,8 @@
     if (isTierComplete('p34')) grant('harbor_master');
     if (isTierComplete('p56')) grant('castle_master');
     if (countTotalStars() >= 15) grant('scholar_15_stars');
-    if (clearedCount >= 9) grant('polyglot_island');
+    if (countTotalStars() >= 30) grant('super_star_30');
+    if (clearedCount >= countTotalQuests()) grant('polyglot_island');
 
     return unlockedNow;
   }
@@ -1546,6 +1827,27 @@
       if (!dom.gameView.classList.contains('hidden') && state.session) {
         const s = state.session;
         if (s.quest.type === 'memory_match') return;
+
+        if (!s.answered && s.quest.type === 'typing_spell') {
+          if (/^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+            e.preventDefault();
+            typeAppendChar(e.key.toUpperCase());
+            return;
+          }
+          if (e.key === 'Backspace') {
+            e.preventDefault();
+            typeBackspace();
+            return;
+          }
+          if (e.key === 'Enter') {
+            const q = s.quest.questions[s.qIndex];
+            if (s.typedChars.length === q.word.length) {
+              e.preventDefault();
+              submitTypingAnswer();
+            }
+            return;
+          }
+        }
 
         if (!s.answered && ['1', '2', '3', '4'].includes(e.key)) {
           const btn = document.getElementById(`opt-btn-${Number(e.key) - 1}`);

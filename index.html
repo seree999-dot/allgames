@@ -44,7 +44,7 @@
 
         <div id="total-stars-pill" class="star-pill" title="จำนวนดาวที่สะสมได้ทั้งหมด">
           <span aria-hidden="true">⭐</span>
-          <span id="header-stars-text">0 / 27</span>
+          <span id="header-stars-text">0 / 54</span>
         </div>
 
         <button id="btn-open-wordbank" type="button" class="btn-tactile">
@@ -76,13 +76,13 @@
           <div class="hero-copy">
             <h2>ผจญภัยฝึกภาษาอังกฤษ ตามช่วงชั้น ป.1–ป.6</h2>
             <p>
-              เลือกช่วงระดับชั้นของคุณเพื่อลุยภารกิจฝึกฟัง พูด อ่าน สะกดคำ และเรียงประโยค
+              เลือกช่วงระดับชั้นของคุณเพื่อลุยภารกิจฝึกฟัง พูด อ่าน สะกดคำ พิมพ์คำศัพท์ และเรียงประโยค
               พร้อมเสียงอ่านภาษาอังกฤษ 2 ระดับความเร็ว และสะสมดาวปลดล็อกเหรียญรางวัล!
             </p>
             <div class="hero-stats-row">
-              <span class="hero-stat-tag">🎯 3 ช่วงระดับชั้น</span>
-              <span class="hero-stat-tag">🎮 9 ด่าน (6 รูปแบบมินิเกม)</span>
-              <span class="hero-stat-tag">🔊 เสียงอ่านปกติ &amp; 🐢 เสียงช้า</span>
+              <span class="hero-stat-tag">🎯 ครบทั้ง ป.1–ป.6</span>
+              <span id="hero-quest-stat" class="hero-stat-tag">🎮 18 ด่าน (7 รูปแบบมินิเกม)</span>
+              <span class="hero-stat-tag">⌨️ ฝึกพิมพ์สะกดคำ &amp; 🔊 เสียงช้า-ปกติ</span>
             </div>
           </div>
           <div class="hero-art-frame">
@@ -110,7 +110,7 @@
                 <span class="tier-sub">Sunny Meadow (Pre-A1)</span>
               </span>
             </span>
-            <span id="tier-stars-p12" class="tier-stars-count">⭐ 0/9</span>
+            <span id="tier-stars-p12" class="tier-stars-count">⭐ 0/18</span>
           </button>
 
           <button
@@ -128,7 +128,7 @@
                 <span class="tier-sub">Ocean Harbor (A1.1)</span>
               </span>
             </span>
-            <span id="tier-stars-p34" class="tier-stars-count">⭐ 0/9</span>
+            <span id="tier-stars-p34" class="tier-stars-count">⭐ 0/18</span>
           </button>
 
           <button
@@ -146,7 +146,7 @@
                 <span class="tier-sub">Sky Castle (A1.2–A2.1)</span>
               </span>
             </span>
-            <span id="tier-stars-p56" class="tier-stars-count">⭐ 0/9</span>
+            <span id="tier-stars-p56" class="tier-stars-count">⭐ 0/18</span>
           </button>
         </div>
 
@@ -154,7 +154,7 @@
         <div id="tier-overview-box" class="tier-overview">
           <div class="tier-overview-info">
             <h3 id="tier-overview-title">🌻 ชั้น ป.1–ป.2 · ทุ่งหญ้าเริ่มต้น <span class="tier-cefr-pill">Pre-A1</span></h3>
-            <p id="tier-overview-summary">ปูพื้นฐานตัวอักษร เสียงต้นคำ (Phonics) คำศัพท์ภาพสัตว์ ผลไม้ สี และของใช้ใกล้ตัว</p>
+            <p id="tier-overview-summary">แยกฝึก ป.1 และ ป.2 · เสียงต้นคำ (Phonics) คำศัพท์ภาพ สี ตัวเลข และการพิมพ์สะกดคำเบื้องต้น</p>
           </div>
           <button id="btn-tier-wordbank" type="button" class="btn-tactile">
             <span aria-hidden="true">📖</span>
@@ -162,7 +162,10 @@
           </button>
         </div>
 
-        <!-- 3 Quests Grid for Selected Tier -->
+        <!-- Sub-Grade Filter Chips -->
+        <div id="subgrade-filter-bar" class="subgrade-filter-bar" role="group" aria-label="กรองตามระดับชั้นย่อย"></div>
+
+        <!-- Quests Grid for Selected Tier -->
         <div id="quest-grid" class="quest-grid"></div>
       </section>
 
